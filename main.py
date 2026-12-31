@@ -28,7 +28,14 @@ while True:
                 print("\n")
         else:
                 break
-        
+
+        if len(guess) != 1 or not guess.isalpha():
+                print("Please enter a single letter.\n")
+                continue
+        if guess in tried_letter:
+                print(f"You already tried '{guess}'.\n")
+                continue
+    
         correctIndex.clear()
         for i in range(0, len(picked_word)):
                 if guess == picked_word[i]:
